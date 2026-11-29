@@ -413,6 +413,29 @@ const Hero = ({ lang }) => {
   );
 };
 
+// Responzivna slika galerije: varijante generiše scripts/optimize-images.mjs u public/img/
+const GALLERY_WIDTHS = [480, 800, 1200];
+const GALLERY_SIZES = '(max-width: 1023px) calc(100vw - 48px), 420px';
+const GalleryImage = ({ name, alt }) => {
+  const srcSet = (ext) => GALLERY_WIDTHS.map((w) => `/img/${name}-${w}.${ext} ${w}w`).join(', ');
+  return (
+    <picture className="block w-full h-full">
+      <source type="image/avif" srcSet={srcSet('avif')} sizes={GALLERY_SIZES} />
+      <img
+        src={`/img/${name}-800.webp`}
+        srcSet={srcSet('webp')}
+        sizes={GALLERY_SIZES}
+        loading="lazy"
+        decoding="async"
+        width={800}
+        height={600}
+        className="w-full h-full object-cover"
+        alt={alt}
+      />
+    </picture>
+  );
+};
+
 // ==========================================
 // 3. SMEŠTAJ
 // ==========================================
@@ -450,12 +473,8 @@ const Accommodation = ({ lang }) => {
                   />
                 </SwiperSlide>
                 <SwiperSlide>
-                  <img
-                    src="/PSlika6.webp"
-                    loading="lazy"
-                    width={800}
-                    height={600}
-                    className="w-full h-full object-cover"
+                  <GalleryImage
+                    name="PSlika6"
                     alt="Dnevna soba apartmana Lake Palić Apartment na Paliću"
                   />
                 </SwiperSlide>
@@ -660,82 +679,50 @@ const Accommodation = ({ lang }) => {
             <div className="h-72 md:h-80 relative group">
               <Swiper modules={[Navigation, Pagination]} navigation pagination={{ clickable: true }} loop className="w-full h-full">
                 <SwiperSlide>
-                  <img
-                    src="/petkov1.webp"
-                    loading="lazy"
-                    width={800}
-                    height={600}
-                    className="w-full h-full object-cover"
+                  <GalleryImage
+                    name="petkov1"
                     alt="Dnevna soba apartmana Petkov blizu jezera Palić"
                   />
                 </SwiperSlide>
                 <SwiperSlide>
-                  <img
-                    src="/petkov2.webp"
-                    loading="lazy"
-                    width={800}
-                    height={600}
-                    className="w-full h-full object-cover"
+                  <GalleryImage
+                    name="petkov2"
                     alt="Dnevna soba apartmana Petkov blizu jezera Palić"
                   />
                 </SwiperSlide>
                 <SwiperSlide>
-                  <img
-                    src="/petkov3.webp"
-                    loading="lazy"
-                    width={800}
-                    height={600}
-                    className="w-full h-full object-cover"
+                  <GalleryImage
+                    name="petkov3"
                     alt="Spavaća soba apartmana Petkov blizu jezera Palić"
                   />
                 </SwiperSlide>
                 <SwiperSlide>
-                  <img
-                    src="/petkov4.webp"
-                    loading="lazy"
-                    width={800}
-                    height={600}
-                    className="w-full h-full object-cover"
+                  <GalleryImage
+                    name="petkov4"
                     alt="Spavaća soba apartmana Petkov blizu jezera Palić"
                   />
                 </SwiperSlide>
                 <SwiperSlide>
-                  <img
-                    src="/petkov5.webp"
-                    loading="lazy"
-                    width={800}
-                    height={600}
-                    className="w-full h-full object-cover"
+                  <GalleryImage
+                    name="petkov5"
                     alt="Kuhinja apartmana Petkov blizu jezera Palić"
                   />
                 </SwiperSlide>
                 <SwiperSlide>
-                  <img
-                    src="/petkov6.webp"
-                    loading="lazy"
-                    width={800}
-                    height={600}
-                    className="w-full h-full object-cover"
+                  <GalleryImage
+                    name="petkov6"
                     alt="Kuhinja apartmana Petkov blizu jezera Palić"
                   />
                 </SwiperSlide>
                 <SwiperSlide>
-                  <img
-                    src="/petkov7.webp"
-                    loading="lazy"
-                    width={800}
-                    height={600}
-                    className="w-full h-full object-cover"
+                  <GalleryImage
+                    name="petkov7"
                     alt="Kupatilo apartmana Petkov blizu jezera Palić"
                   />
                 </SwiperSlide>
                 <SwiperSlide>
-                  <img
-                    src="/petkov8.webp"
-                    loading="lazy"
-                    width={800}
-                    height={600}
-                    className="w-full h-full object-cover"
+                  <GalleryImage
+                    name="petkov8"
                     alt="Kupatilo apartmana Petkov blizu jezera Palić"
                   />
                 </SwiperSlide>

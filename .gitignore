@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Originalne slike visoke rezolucije (ulaz za scripts/optimize-images.mjs)
+_originals/
