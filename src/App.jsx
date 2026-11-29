@@ -47,7 +47,8 @@ const translations = {
     form_success_title: "Hvala vam na poruci!",
     form_success_desc: "Vaš upit je uspešno poslat. Očekujte naš odgovor na vašu email adresu uskoro.",
     form_success_btn: "Pošalji novu poruku",
-    form_error: "Došlo je do greške. Pokušajte ponovo.",
+    form_error: "Upit nije poslat. Pokušajte ponovo ili nas kontaktirajte direktno:",
+    form_error_call: "Pozovite",
     footer_title: "Rezervišite vaš odmor danas.",
     footer_location: "Lokacija"
   },
@@ -88,7 +89,8 @@ const translations = {
     form_success_title: "Thank you for your message!",
     form_success_desc: "Your inquiry has been successfully sent. Expect our reply to your email address soon.",
     form_success_btn: "Send another message",
-    form_error: "Something went wrong. Please try again.",
+    form_error: "Your inquiry was not sent. Please try again or contact us directly:",
+    form_error_call: "Call",
     footer_title: "Book your stay today.",
     footer_location: "Location"
   },
@@ -129,7 +131,8 @@ const translations = {
     form_success_title: "Köszönjük üzenetét!",
     form_success_desc: "Érdeklődését sikeresen elküldtük. Hamarosan várhatja válaszunkat email címére.",
     form_success_btn: "Új üzenet küldése",
-    form_error: "Hiba történt. Kérjük, próbálja újra.",
+    form_error: "Az üzenet nem lett elküldve. Kérjük, próbálja újra, vagy vegye fel velünk a kapcsolatot közvetlenül:",
+    form_error_call: "Hívjon",
     footer_title: "Foglalja le pihenését még ma.",
     footer_location: "Helyszín"
   }
@@ -1410,18 +1413,23 @@ const ContactForm = ({ lang }) => {
   const [status, setStatus] = useState('idle');
   const t = translations[lang];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (status === 'submitting') return;
     setStatus('submitting');
-    const form = e.target;
-    const formData = new FormData(form);
-    fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(formData).toString()
-    })
-      .then(() => setStatus('success'))
-      .catch(() => setStatus('error'));
+    const formData = new FormData(e.target);
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString()
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setStatus('success');
+    } catch (err) {
+      console.error('Slanje forme nije uspelo:', err);
+      setStatus('error');
+    }
   };
 
   return (
@@ -1456,7 +1464,22 @@ const ContactForm = ({ lang }) => {
           ) : (
             <>
               {status === 'error' && (
-                <p className="mb-4 text-center text-sm font-medium text-red-600">{t.form_error}</p>
+                <div role="alert" className="mb-6 text-center text-sm font-medium text-red-600">
+                  <p>{t.form_error}</p>
+                  <p className="mt-2 space-x-4">
+                    <a href="tel:+38162228034" className="underline hover:text-red-800">
+                      {t.form_error_call} +381 62 228 034
+                    </a>
+                    <a
+                      href="https://wa.me/38162228034"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-red-800"
+                    >
+                      WhatsApp
+                    </a>
+                  </p>
+                </div>
               )}
               <form
                 className={`space-y-6 transition-opacity duration-300 ${status === 'submitting' ? 'opacity-50 pointer-events-none' : 'opacity-100'
